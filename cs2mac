@@ -16,7 +16,15 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$ROOT/scripts/env.sh"
 DEFAULT_BACKEND="${CS2MAC_BACKEND_DEFAULT:-d3dmetal}"
 
-steam_running() { pgrep -f "steam.exe" >/dev/null 2>&1; }
+# A steam.exe left over after its wineserver is gone (seen after sleep / logout) can neither answer
+# -applaunch nor be stopped with wineserver -k, so it only counts as running with a wineserver.
+steam_running() {
+    pgrep -f "steam.exe" >/dev/null 2>&1 || return 1
+    pgrep -x wineserver >/dev/null 2>&1 && return 0
+    echo "clearing a Steam left over without its wineserver" >&2
+    pkill -f "steam.exe" 2>/dev/null; sleep 2; pkill -9 -f "steam.exe" 2>/dev/null || true
+    return 1
+}
 prefix_backend() {
     if [ -f "$WINE_ROOT/lib/wine/x86_64-windows/d3d11.dll.wine11" ]; then echo d3dmetal
     elif "$WINE" reg query 'HKCU\Software\Wine\DllOverrides' /v d3d11 2>/dev/null | grep -q native; then echo dxvk
