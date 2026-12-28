@@ -33,6 +33,10 @@ export WINEDEBUG="${WINEDEBUG:--all}"
 # and Wine never gives focus back to a minimized window, so after cmd-tab the game got no keyboard
 # or sound. CS2 inherits this from Steam, so it has to be set before ./cs2mac steam.
 export SDL_VIDEO_MINIMIZE_ON_FOCUS_LOSS="${SDL_VIDEO_MINIMIZE_ON_FOCUS_LOSS:-0}"
+# SDL gives borderless windows WS_CAPTION, which Wine's Mac driver draws as a title bar under the menu
+# bar (seen with the CS2 build of 2026-12); 0 makes them plain popups that cover the whole screen.
+# Like the variable above, set it before ./cs2mac steam.
+export SDL_BORDERLESS_WINDOWED_STYLE="${SDL_BORDERLESS_WINDOWED_STYLE:-0}"
 export WINEESYNC="${WINEESYNC:-1}"
 export WINEMSYNC="${WINEMSYNC:-1}"
 
