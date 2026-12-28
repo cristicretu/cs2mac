@@ -17,6 +17,10 @@ else
 fi
 export WINESERVER="${WINESERVER:-$WINE_ROOT/bin/wineserver}"
 
+# The Vulkan loader looks for drivers relative to the main bundle, which vendor/CS2.app changes, so
+# name Wine's MoltenVK driver; without it dxvk and vulkan fail with "VK_KHR_surface not supported".
+export VK_DRIVER_FILES="${VK_DRIVER_FILES:-$WINE_ROOT/lib/wine/x86_64-unix/vulkan/icd.d/MoltenVK_icd.json}"
+
 # Apple Game Porting Toolkit (only needed for the d3dmetal backend)
 # Apple's redist/lib, copied out of "Evaluation environment for Windows games" in the Game Porting
 # Toolkit download from developer.apple.com (Apple-signed; see README). Not the Homebrew cask, which
