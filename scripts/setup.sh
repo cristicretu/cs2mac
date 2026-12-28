@@ -203,7 +203,7 @@ step_display() {
 }
 
 step_steamcfg() {
-    log "Steam: disable the in-game overlay for CS2 (its orphaned helper crashes under Wine)"
+    log "Steam: disable the in-game overlay (its orphaned helper crashes under Wine, its chats open as blank windows)"
     for f in "$STEAM_DIR"/userdata/*/config/localconfig.vdf; do
         if [ -f "$f" ]; then python3 "$ROOT/scripts/steam-no-overlay.py" "$f"; fi
     done

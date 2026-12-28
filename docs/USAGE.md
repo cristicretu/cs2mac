@@ -90,7 +90,7 @@ but not while CS2 runs.
 - **Game Mode** comes from the `vendor/CS2.app` bundle. Don't use `CS2MAC_FULLSCREEN=1` (exclusive
   fullscreen), it renders black with D3DMetal; the default borderless mode is the way to play. It needs the `gamemode` setup step (done by a full `setup.sh`).
 - **"Program error" / Wine Debugger windows** came from the Steam overlay helper crashing after CS2
-  quits. Setup disables the overlay for CS2 (`setup.sh steamcfg`, run with Steam stopped) and turns
+  quits. Setup disables the overlay in this Steam install (`setup.sh steamcfg`, run with Steam stopped) and turns
   off Wine's crash dialog; `./cs2mac stop` also kills the helper.
 
 ## 5. Other
