@@ -13,7 +13,7 @@ source "$ROOT/scripts/env.sh"
 DL="$ROOT/downloads"; V="$ROOT/vendor"; LOGS="$ROOT/build/logs"
 mkdir -p "$DL" "$V" "$LOGS" "$ROOT/build"
 
-WINE_TARBALL_URL="https://github.com/Gcenx/macOS_Wine_builds/releases/download/11.17/wine-devel-11.17-osx64.tar.xz"
+WINE_TARBALL_URL="https://github.com/Gcenx/macOS_Wine_builds/releases/download/11.17/wine-devel-11.17-macos-x64.tar.xz"   # asset renamed, same SHA-256
 WINE_SRC_URL="https://dl.winehq.org/wine/source/11.x/wine-11.17.tar.xz"
 DXVK_URL="https://github.com/Gcenx/DXVK-macOS/releases/download/v1.10.3-20230507/dxvk-macOS-async-v1.10.3-20230507.tar.gz"
 MOLTENVK_REPO="https://github.com/KhronosGroup/MoltenVK.git"
@@ -203,7 +203,7 @@ step_display() {
 }
 
 step_steamcfg() {
-    log "Steam: disable the in-game overlay for CS2 (its orphaned helper crashes under Wine)"
+    log "Steam: disable the in-game overlay (its orphaned helper crashes under Wine, its chats open as blank windows)"
     for f in "$STEAM_DIR"/userdata/*/config/localconfig.vdf; do
         if [ -f "$f" ]; then python3 "$ROOT/scripts/steam-no-overlay.py" "$f"; fi
     done
@@ -211,6 +211,7 @@ step_steamcfg() {
 
 step_prefix() {
     log "Wine prefix at $WINEPREFIX"
+    mkdir -p "$WINEPREFIX"   # Wine creates only the last path component
     # mscoree/mshtml off: no Mono/Gecko installer prompts (Steam's UI is CEF, it needs neither)
     [ -f "$WINEPREFIX/system.reg" ] ||
         WINEDEBUG=-all WINEDLLOVERRIDES="mscoree=;mshtml=" "$WINE" wineboot -u > "$LOGS/wineboot.log" 2>&1

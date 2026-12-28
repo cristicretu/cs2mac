@@ -17,6 +17,10 @@ else
 fi
 export WINESERVER="${WINESERVER:-$WINE_ROOT/bin/wineserver}"
 
+# The Vulkan loader looks for drivers relative to the main bundle, which vendor/CS2.app changes, so
+# name Wine's MoltenVK driver; without it dxvk and vulkan fail with "VK_KHR_surface not supported".
+export VK_DRIVER_FILES="${VK_DRIVER_FILES:-$WINE_ROOT/lib/wine/x86_64-unix/vulkan/icd.d/MoltenVK_icd.json}"
+
 # Apple Game Porting Toolkit (only needed for the d3dmetal backend)
 # Apple's redist/lib, copied out of "Evaluation environment for Windows games" in the Game Porting
 # Toolkit download from developer.apple.com (Apple-signed; see README). Not the Homebrew cask, which
@@ -29,6 +33,10 @@ export WINEDEBUG="${WINEDEBUG:--all}"
 # and Wine never gives focus back to a minimized window, so after cmd-tab the game got no keyboard
 # or sound. CS2 inherits this from Steam, so it has to be set before ./cs2mac steam.
 export SDL_VIDEO_MINIMIZE_ON_FOCUS_LOSS="${SDL_VIDEO_MINIMIZE_ON_FOCUS_LOSS:-0}"
+# SDL gives borderless windows WS_CAPTION, which Wine's Mac driver draws as a title bar under the menu
+# bar (seen with the CS2 build of 2026-12); 0 makes them plain popups that cover the whole screen.
+# Like the variable above, set it before ./cs2mac steam.
+export SDL_BORDERLESS_WINDOWED_STYLE="${SDL_BORDERLESS_WINDOWED_STYLE:-0}"
 export WINEESYNC="${WINEESYNC:-1}"
 export WINEMSYNC="${WINEMSYNC:-1}"
 
